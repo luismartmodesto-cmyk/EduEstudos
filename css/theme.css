@@ -1,0 +1,53 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-background: #171c19;
+  --color-surface: #222a25;
+  --color-ink: #edf3ec;
+  --color-muted: #b8c5ba;
+  --color-primary: #a3d5b6;
+  --color-primary-dark: #c2e7cd;
+  --color-primary-soft: #304b3a;
+  --color-accent: #e6b971;
+  --color-accent-soft: #483c29;
+  --color-success: #8ed2a4;
+  --color-success-soft: #2b4634;
+  --color-border: #4c5a50;
+  --color-disabled: #a5afa6;
+}
+
+[data-theme="dark"] :is(.sidebar, .map-panel, .mission-card--locked, .task-form, .focus-panel,
+  .progress-card, .mission-answer, .progress-bar, .empty-state) {
+  background: var(--color-background);
+}
+[data-theme="dark"] :is(.mission-card:not(.mission-card--locked), .task-item, .shop-item, .privacy-panel,
+  .field input, .field select, .field textarea, dialog) {
+  background: var(--color-surface);
+}
+[data-theme="dark"] :is(.action-button--secondary, .task-action--secondary, .status-label, .focus-timer,
+  .mission-card--locked .mission-card__number, .feature-status) {
+  background: var(--color-primary-soft);
+  color: var(--color-ink);
+}
+[data-theme="dark"] :is(.action-button--primary, .action-link, .brand__mark,
+  .shop-item__button:not(.shop-item__button--secondary), .skip-link) {
+  color: #162219;
+}
+[data-theme="dark"] :is(.sidebar-note p, .sidebar-note__icon, .shop-item__rarity) { color: var(--color-accent); }
+[data-theme="dark"] :is(.mission-checklist__item--complete, .task-feedback[data-tone="success"]) { color: var(--color-success); }
+[data-theme="dark"] :is(.mission-hint, .reset-feedback, .task-feedback[data-tone="error"], .storage-error) { color: #ffafb9; }
+[data-theme="dark"] ::selection { background: var(--color-primary-soft); }
+
+[data-theme="dark"] .kanban-column {
+  background: var(--color-background);
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .kanban-column .task-item {
+  background: var(--color-surface);
+}
+
+[data-theme="dark"] #task-overview .task-toggle {
+  background: var(--color-primary-soft);
+  border-color: var(--color-border);
+  color: var(--color-ink);
+}

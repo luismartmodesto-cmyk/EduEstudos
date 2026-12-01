@@ -1,0 +1,447 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Organize seus estudos e avance pelo mapa de missões do eduEstudos.">
+    <meta name="theme-color" content="#f3f0e7">
+    <link rel="manifest" href="./app.webmanifest">
+    <title>eduEstudos — Mapa de missões</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/map.css">
+    <link rel="stylesheet" href="css/missions.css">
+    <link rel="stylesheet" href="css/tasks.css">
+    <link rel="stylesheet" href="css/agenda.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel='icon' type="image/WEBP"  href="imagens/Edutech.webp" sizes="any">
+    <meta name="google-site-verification" content="RgtmUiQqkqLZSeC31iIFkRSBHXwLKeI1xoDUR5ksuyw" />
+  </head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6MKPD5DPG5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6MKPD5DPG5');
+</script>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Menu do eduEstudos">
+        <a class="brand" href="#mapa" aria-label="eduEstudos, início">
+          <span class="brand__mark" aria-hidden="true" title="eduTech">e</span>
+          <span class="brand__name">edu<span>Estudos</span></span>
+        </a>
+
+        <p class="sidebar__eyebrow">SUA JORNADA</p>
+        <nav class="main-nav" aria-label="Navegação principal">
+          <a class="main-nav__link" href="#mapa" aria-current="page" title="mapa de missões ">
+            <span aria-hidden="true">⌖</span>
+            <span>Mapa de missões</span>
+          </a>
+          <a class="main-nav__link" href="#missao-atual" title="missão atual">
+            <span aria-hidden="true">✦</span>
+            <span>Missão atual</span>
+          </a>
+          <a class="main-nav__link" href="#tarefas" title="fluxo de tarefas">
+            <span aria-hidden="true">▤</span>
+            <span>Fluxo de tarefas</span>
+          </a>
+          <a class="main-nav__link" href="#agenda" title="miniagenda">
+            <span aria-hidden="true">▦</span>
+            <span>Miniagenda</span>
+          </a>
+          <a class="main-nav__link" href="#foco" title="foco">
+            <span aria-hidden="true">◷</span>
+            <span>Foco</span>
+          </a>
+          <a class="main-nav__link" href="#progresso" title="progresso">
+            <span aria-hidden="true">↗</span>
+            <span>Progresso</span>
+          </a>
+          <a class="main-nav__link" href="#personagem" title="personagem">
+            <span aria-hidden="true">♙</span>
+            <span>Personagem e loja</span>
+          </a>
+          <a class="main-nav__link" href="#resumo" title="resumo">
+            <span aria-hidden="true">▧</span>
+            <span>Resumo para responsáveis</span>
+          </a>
+          <a class="main-nav__link" href="#privacidade" title="privacidade">
+            <span aria-hidden="true">◇</span>
+            <span>Privacidade</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="sidebar-note__icon" aria-hidden="true" title="notas">✧</span>
+          <p>Um passo de cada vez. Sua jornada começa com uma missão.</p>
+        </div>
+      </aside>
+
+      <main class="main-content" id="conteudo">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">CAPÍTULO 1</p>
+            <h1>Restaurar o Mapa das Descobertas</h1>
+            <p class="page-header__description">Organize seus estudos e avance no seu próprio ritmo.</p>
+          </div>
+          <button type="button" class="action-button action-button--secondary" id="theme-toggle" aria-pressed="false">Tema escuro</button>
+        </header>
+
+        <div id="storage-error" class="storage-error panel" role="alert" hidden>
+          <h2>Não foi possível ler os dados salvos</h2>
+          <p>O eduEstudos não alterou esses dados e pausou as funções para evitar substituí-los. Para continuar, confirme a reposição dos dados locais; você também pode cancelar e manter o conteúdo atual.</p>
+          <button type="button" id="storage-error-reset" class="action-button action-button--secondary">
+            Rever dados e opções
+          </button>
+        </div>
+
+        <section class="map-panel panel" id="mapa" aria-labelledby="mapa-titulo">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SUA AVENTURA</p>
+              <h2 id="mapa-titulo">Mapa de missões</h2>
+            </div>
+            <p class="section-heading__aside">5 missões no capítulo</p>
+          </div>
+
+          <ol id="mission-list" class="mission-list" aria-label="Missões em sequência" aria-live="polite"></ol>
+        </section>
+
+        <section class="content-section panel" id="missao-atual" aria-labelledby="mission-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PRÓXIMO PASSO</p>
+              <h2 id="mission-title" tabindex="-1">Missão 1: Encontrar o caminho</h2>
+            </div>
+            <span id="mission-current-status" class="status-label status-label--current">Disponível</span>
+          </div>
+          <div id="mission-detail"></div>
+          <p id="mission-feedback" class="task-feedback" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="content-section panel" id="tarefas" aria-labelledby="tarefas-titulo">
+          <div class="section-heading">
+            <div>
+              <h2 id="tarefas-titulo">Fluxo de tarefas</h2>
+            </div>
+            <span id="task-count" class="status-label">0 tarefas</span>
+          </div>
+
+          <div class="tasks-shell">
+            <form id="task-form" class="task-form" novalidate>
+              <input id="task-id" type="hidden" name="taskId">
+              <div class="task-create-bar">
+                <label class="field">
+                  <span>Título da tarefa</span>
+                  <input id="task-title" name="title" type="text" maxlength="120" placeholder="Ex.: Revisar matemática" required>
+                </label>
+                <label class="field">
+                  <span>Prioridade</span>
+                  <select id="task-priority" name="priority">
+                    <option value="baixa">Baixa</option>
+                    <option value="media" selected>Média</option>
+                    <option value="alta">Alta</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Tipo</span>
+                  <select id="task-category" name="category" aria-controls="task-custom-type-field">
+                    <option value="estudo">Estudos</option>
+                    <option value="projeto">Projeto</option>
+                    <option value="leitura">Leitura</option>
+                    <option value="outras">Outras</option>
+                  </select>
+                </label>
+                <label class="field" id="task-custom-type-field" hidden>
+                  <span>Qual é o tipo?</span>
+                  <input id="task-custom-type" name="customCategory" type="text" maxlength="60" placeholder="Ex.: Música" disabled>
+                </label>
+                <label class="field">
+                  <span>Início (opcional)</span>
+                  <input id="task-start" name="start" type="datetime-local">
+                </label>
+                <label class="field">
+                  <span>Término (opcional)</span>
+                  <input id="task-end" name="end" type="datetime-local">
+                </label>
+                <button type="submit" class="action-button action-button--primary" id="task-submit">Adicionar tarefa</button>
+              </div>
+              <button type="button" class="action-button action-button--secondary" id="task-cancel-edit" hidden>Cancelar edição</button>
+              <details id="task-editor">
+                <summary>Sugestões e detalhes</summary>
+                <div class="task-form__fields">
+                  <label class="field">Usar uma tarefa pronta
+                    <select id="task-template">
+                      <option value="">Escrever minha tarefa</option>
+                      <option>Revisar matemática</option>
+                      <option>Resolver 5 problemas de matemática</option>
+                    </select>
+                  </label>
+                  <label class="field field--full">
+                    <span>Detalhes (opcional)</span>
+                    <textarea id="task-details" name="details" rows="3" maxlength="500" placeholder="O que precisa ser feito neste passo?"></textarea>
+                  </label>
+                </div>
+              </details>
+            </form>
+            <div id="task-notification-settings" class="task-reminder-settings">
+              <button type="button" id="task-notification-toggle" class="action-button action-button--secondary">Ativar notificações do dispositivo</button>
+              <button type="button" id="task-notification-test" class="action-button action-button--secondary" hidden>Testar notificação</button>
+              <a id="task-notification-open" href="./#tarefas" target="_blank" rel="noopener" hidden>Abrir o EduEstudos em outra aba</a>
+              <p id="task-notification-info" role="status">Os lembretes de início e término funcionam com o site aberto.</p>
+              <button type="button" id="task-end-sound-toggle" class="action-button action-button--secondary" aria-describedby="task-end-sound-info" hidden>Ativar e testar apito</button>
+              <p id="task-end-sound-info" role="status"></p>
+            </div>
+            <p id="task-feedback" class="task-feedback" role="status"></p>
+
+            <div class="task-list-panel">
+              <div id="task-list" class="kanban"></div>
+            </div>
+            <section class="task-list-panel" aria-labelledby="task-overview-title">
+              <div class="task-list-header">
+                <h3 id="task-overview-title">Lista atual</h3>
+              </div>
+              <ul id="task-overview" class="task-list" aria-label="Lista atual de tarefas"></ul>
+              <div id="task-overview-empty" class="empty-state">
+                <h4>Nenhuma tarefa por aqui ainda</h4>
+                <p>Adicione uma tarefa para começar a organizar seus estudos, leitura e projetos.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-section panel" id="agenda" aria-labelledby="agenda-title">
+          <div class="section-heading">
+            <h2 id="agenda-title">Miniagenda</h2>
+            <a href="docs/guia-agendas.html#exportar">Importar no Google Agenda ou Outlook</a>
+          </div>
+          <div class="agenda-layout">
+            <div class="agenda-calendar">
+              <div class="agenda-week-nav">
+                <button id="agenda-prev" type="button" class="action-button action-button--secondary" aria-label="Semana anterior">‹</button>
+                <h3 id="agenda-month"></h3>
+                <button id="agenda-next" type="button" class="action-button action-button--secondary" aria-label="Próxima semana">›</button>
+              </div>
+              <div id="agenda-week" class="agenda-week" role="group" aria-label="Dias da semana"></div>
+              <div class="agenda-tools">
+                <button id="agenda-today" type="button" class="action-button action-button--secondary">Hoje</button>
+                <label class="field">
+                  <span>Ir para a data</span>
+                  <input id="agenda-date" type="date">
+                </label>
+              </div>
+            </div>
+            <div class="agenda-events">
+              <h3 id="agenda-day-title" aria-live="polite"></h3>
+              <ul id="agenda-events" aria-labelledby="agenda-day-title"></ul>
+              <p id="agenda-empty">Nenhuma tarefa com horário neste dia. <a href="#tarefas">Ir para as tarefas</a></p>
+              <p id="agenda-feedback" role="status"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section panel" id="foco" aria-labelledby="foco-titulo">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">TEMPO PARA ESTUDAR</p>
+              <h2 id="foco-titulo" tabindex="-1">Foco</h2>
+            </div>
+            <span id="focus-status" class="status-label status-label--current">Pronto para começar</span>
+          </div>
+
+          <div class="focus-panel">
+            <div class="focus-panel__header">
+              <div>
+                <label class="field focus-field" for="focus-task">
+                  <span>Tarefa principal</span>
+                  <select id="focus-task" name="focus-task"></select>
+                </label>
+              </div>
+
+              <div>
+                <label class="field focus-field" for="focus-duration">
+                  <span>Foco (5 a 25 minutos)</span>
+                  <input id="focus-duration" type="number" min="5" max="25" value="15" step="1">
+                </label>
+              </div>
+            </div>
+
+            <label class="field focus-field" for="break-duration">Pausa (minutos)
+              <input id="break-duration" type="number" value="5" min="1" max="60" step="1">
+            </label>
+            <div class="focus-timer" role="timer">
+              <span id="focus-timer">15:00</span>
+            </div>
+            <p id="focus-finished-message" class="focus-finished-message" role="status" hidden></p>
+
+            <div class="focus-controls">
+              <button type="button" id="focus-start" class="action-button action-button--primary">Iniciar</button>
+              <button type="button" id="focus-pause" class="action-button action-button--secondary">Pausar</button>
+              <button type="button" id="focus-resume" class="action-button action-button--secondary">Continuar</button>
+              <button type="button" id="focus-complete" class="action-button action-button--secondary">Concluir sessão</button>
+              <button type="button" id="break-start" class="action-button action-button--secondary" hidden>Iniciar pausa de descanso</button>
+              <button type="button" id="focus-reset" class="action-button action-button--secondary focus-reset">Reiniciar</button>
+              <button type="button" id="focus-end-sound-toggle" class="action-button action-button--secondary" aria-describedby="focus-end-sound-info" hidden>Ativar e testar apito</button>
+              <button type="button" id="focus-alert-test" class="action-button action-button--secondary">Testar avisos do Foco</button>
+            </div>
+
+            <p id="focus-summary" class="focus-summary">Escolha uma tarefa e inicie a sessão.</p>
+            <p id="focus-end-sound-info" class="focus-summary" role="status" hidden></p>
+            <p id="focus-alert-feedback" class="focus-summary" role="status" hidden></p>
+            <a id="focus-device-settings" class="focus-device-settings" href="#task-notification-settings" hidden>Ver configurações de notificação</a>
+          </div>
+        </section>
+
+        <section class="content-section panel progress-panel" id="progresso" aria-labelledby="progresso-titulo">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SUAS CONQUISTAS</p>
+              <h2 id="progresso-titulo">Progresso</h2>
+            </div>
+            <span class="status-label status-label--current" id="progress-level">Nível 1</span>
+          </div>
+
+          <div id="progress-summary" class="progress-overview">
+            <div class="progress-card">
+              <span class="progress-label">XP total</span>
+              <strong id="progress-xp-value">0 XP</strong>
+            </div>
+            <div class="progress-card">
+              <span class="progress-label">Disponível</span>
+              <strong id="progress-available-xp">0 XP</strong>
+            </div>
+            <div class="progress-card">
+              <span class="progress-label">Concluídas</span>
+              <strong id="progress-complete-count">0</strong>
+            </div>
+          </div>
+
+          <div class="progress-meta">
+            <span id="progress-next-level">200 XP para o próximo nível</span>
+            <span id="progress-status">Faltam 200 XP para avançar.</span>
+          </div>
+          <div class="progress-bar" aria-label="Progresso do nível atual">
+            <span id="progress-bar-fill" class="progress-bar__fill"></span>
+          </div>
+        </section>
+
+        <section class="content-section panel" id="personagem" aria-labelledby="personagem-titulo">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PERSONALIZAÇÃO</p>
+              <h2 id="personagem-titulo">Personagem e loja</h2>
+            </div>
+            <span class="status-label">Conteúdo provisório</span>
+          </div>
+
+          <div class="shop-header">
+            <p>Inventário mínimo de demonstração. Os itens abaixo são provisórios enquanto a lista final da loja não é confirmada.</p>
+            <span id="shop-balance" class="shop-balance">0 XP disponíveis</span>
+          </div>
+          <div id="shop-grid" class="shop-grid" aria-live="polite"></div>
+          <p id="shop-feedback" class="task-feedback" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="content-section panel" id="resumo" aria-labelledby="resumo-titulo">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">NO MESMO DISPOSITIVO</p>
+              <h2 id="resumo-titulo">Resumo para responsáveis</h2>
+            </div>
+          </div>
+          <p>Este resumo usa somente dados deste navegador e dispositivo. Não há monitoramento remoto.</p>
+          <div class="progress-overview parent-summary" aria-live="polite">
+            <div class="progress-card">
+              <span class="progress-label">Missões concluídas</span>
+              <strong id="summary-missions">0</strong>
+            </div>
+            <div class="progress-card">
+              <span class="progress-label">Tarefas concluídas</span>
+              <strong id="summary-tasks">0</strong>
+            </div>
+            <div class="progress-card">
+              <span class="progress-label">Tempo de foco</span>
+              <strong id="summary-focus">0 min</strong>
+            </div>
+            <div class="progress-card">
+              <span class="progress-label">Progresso</span>
+              <strong id="summary-level">Nível 1 · 0 XP</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section panel privacy-panel" id="privacidade" aria-labelledby="privacidade-titulo">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SEUS DADOS</p>
+              <h2 id="privacidade-titulo">Privacidade</h2>
+            </div>
+            <span class="privacy-panel__icon" aria-hidden="true" title="privacidade">◇</span>
+          </div>
+          <p>O eduEstudos guarda dados apenas neste navegador e dispositivo, sem sincronização entre dispositivos.</p>
+          <p class="prototype-note">Os dados de tarefas, missões, foco e progresso ficam armazenados automaticamente neste navegador. Podem ser perdidos se os dados do navegador forem apagados ou se você mudar de dispositivo. Não informe dados pessoais reais.</p>
+          <button type="button" id="privacy-notice-open" class="text-link">Ver aviso de privacidade</button>
+          <div class="reset-panel">
+            <h3>Reposição completa</h3>
+            <p>A reposição apagará tarefas, missões, XP, nível, tempo de foco, compras, inventário e preferências locais.</p>
+            <p class="prototype-note">A reposição restaura o estado inicial atualmente configurado: sem tarefas, progresso, personagem selecionado ou itens desbloqueados.</p>
+            <button type="button" id="reset-data" class="action-button action-button--secondary">
+              Repor todos os dados
+            </button>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <p>eduEstudos <span aria-hidden="true">·</span> Atualizações em breve</p>
+        </footer>
+      </main>
+    </div>
+
+    <dialog id="privacy-dialog" aria-labelledby="privacy-dialog-title" aria-describedby="privacy-dialog-description">
+      <div class="privacy-dialog__content">
+        <h2 id="privacy-dialog-title">Seus dados ficam neste dispositivo</h2>
+        <p id="privacy-dialog-description">O eduEstudos guarda dados apenas neste navegador e dispositivo. Eles não são sincronizados e podem se perder se os dados do navegador forem apagados ou se você mudar de dispositivo. Não é necessário informar dados pessoais reais.</p>
+        <p id="privacy-feedback" class="reset-feedback" role="status" aria-live="polite"></p>
+        <button type="button" id="privacy-notice-accept" class="action-button action-button--primary">Entendi</button>
+      </div>
+    </dialog>
+
+    <dialog id="reset-dialog" aria-labelledby="reset-dialog-title" aria-describedby="reset-dialog-description">
+      <div class="privacy-dialog__content">
+        <h2 id="reset-dialog-title">Apagar todos os dados locais?</h2>
+        <p id="reset-dialog-description">Esta ação apagará tarefas, missões, sessões de foco, XP, compras e preferências salvas neste navegador. O aplicativo será reiniciado no estado inicial e o aviso de privacidade aparecerá novamente. Essa ação não pode ser desfeita.</p>
+        <p id="reset-feedback" class="reset-feedback" role="status" aria-live="polite"></p>
+        <div class="reset-dialog__actions">
+          <button type="button" id="reset-dialog-cancel" class="action-button action-button--secondary">Cancelar</button>
+          <button type="button" id="reset-dialog-confirm" class="action-button action-button--primary">Apagar e reiniciar</button>
+        </div>
+      </div>
+    </dialog>
+
+    <aside id="task-reminder" class="panel task-reminder" hidden aria-label="Avisos de tarefas e de foco">
+      <p id="task-reminder-message" role="status"></p>
+      <button type="button" id="task-reminder-dismiss" class="task-action task-action--secondary">Fechar lembrete</button>
+    </aside>
+    <script src="js/core/storage.js"></script>
+    <script src="js/config/missions-config.js"></script>
+    <script src="js/features/tasks/tasks.js"></script>
+    <script src="js/features/agenda/agenda.js"></script>
+    <script src="js/features/focus/focus.js"></script>
+    <script src="js/features/progression/progression.js"></script>
+    <script src="js/features/shop/shop.js"></script>
+    <script src="js/features/missions/missions.js"></script>
+    <script src="js/features/parent-summary/parent-summary.js"></script>
+    <script src="js/ui/privacy-notice.js"></script>
+    <script src="js/ui/notifications.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

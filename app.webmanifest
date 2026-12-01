@@ -1,0 +1,9 @@
+{
+  "name": "EduEstudos",
+  "short_name": "EduEstudos",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f3f0e7",
+  "background_color": "#f3f0e7"
+}

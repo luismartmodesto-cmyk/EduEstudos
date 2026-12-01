@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Horários, lembretes e agendas · EduEstudos</title>
+<style>
+  :root { color-scheme: light dark }
+  body { max-width: 46rem; margin: auto; padding: 1.5rem; font: 1rem/1.6 system-ui, sans-serif }
+  h1, h2 { line-height: 1.25 } h2 { margin-top: 2rem }
+  code { overflow-wrap: anywhere } pre { overflow-x: auto; padding: 1rem; border: 1px solid GrayText; border-radius: .5rem }
+  pre code { overflow-wrap: normal }
+</style>
+<main>
+<h1>Uma tarefa na agenda</h1>
+<p>Use “Revisar matemática” como exemplo. Escolha uma data no EduEstudos, com início às 14h e término às 14h30. Seu primeiro objetivo é conseguir abrir esse compromisso no Outlook ou no Google Agenda e conferir o horário.</p>
+<h2 id="exportar">Exporte uma tarefa do EduEstudos</h2>
+<p>Na Lista atual ou na Miniagenda, toque em “Exportar .ics” numa tarefa com início ou término preenchido. O mesmo arquivo serve para o Google Agenda e para o Outlook. Se a tarefa só tem um horário, o arquivo leva esse horário como um evento pontual.</p>
+<p>No <strong>Google Agenda</strong>, use o computador e abra Configurações → Importar e exportar → Importar. Selecione o arquivo, escolha a agenda de destino e confirme. <a href="https://support.google.com/calendar/answer/37118?hl=pt-BR">Passos do Google</a>.</p>
+<p>No <strong>Outlook na Web</strong>, abra Calendário → Adicionar calendário → Carregar do arquivo. Escolha o arquivo e o calendário de destino e importe. Em cada agenda, verifique título, dia e horário. <a href="https://support.microsoft.com/pt-br/outlook/import-or-subscribe-to-a-calendar-in-outlook-com-or-outlook-on-the-web">Passos da Microsoft</a>.</p>
+<p>Cada importação cria uma cópia do evento. Se mudar o horário no EduEstudos depois, ajuste a cópia na agenda externa também.</p>
+<h2>1. Experimente o lembrete pronto</h2>
+<p>Abra o EduEstudos diretamente no navegador. Toque em “Ativar notificações do dispositivo” e, se o navegador pedir, em “Permitir”. O site envia uma notificação de teste na hora. Depois, você pode tocar em “Testar notificação” para repetir. Se o pedido estiver bloqueado, confira a permissão de notificações deste site no navegador. Se o teste for enviado e não aparecer, confira também as permissões de notificações do navegador ou do EduEstudos nas configurações do celular.</p>
+<p>Para experimentar um lembrete de tarefa, crie uma tarefa para começar daqui a dois minutos e deixe o site aberto. O lembrete também aparece na página.</p>
+<p>Para ouvir um apito no horário de término, toque em “Ativar e testar apito” e confira o volume de mídia. Crie uma tarefa com término daqui a dois minutos e mantenha a aba aberta e visível. Ative o apito de novo se recarregar ou reabrir a página.</p>
+<p>O mesmo botão fica na seção Foco. Ao chegar a 00:00, o cronômetro mostra o aviso na página, toca o apito se estiver ligado e envia uma notificação se as notificações do dispositivo estiverem ativadas.</p>
+<p>Use “Testar avisos do Foco” para conferir os três avisos na hora. O teste mostra quais canais estão ativos e pode ser usado sem iniciar uma sessão.</p>
+<p>Em <code>js/features/tasks/tasks.js</code>, <code>readSchedule()</code> lê os campos de data e hora local e salva os instantes como <code>startsAt</code> e <code>endsAt</code>. Um campo vazio vira <code>null</code>. Em <code>js/ui/notifications.js</code>, a função <code>check()</code> compara esses horários com o relógio. Ela procura horários que passaram desde a última verificação. Isso também funciona quando a verificação acontece alguns segundos depois da hora marcada.</p>
+<pre><code>// O horário marcado ficou entre a última verificação e agora?
+const instante = Date.parse(tarefa.startsAt);
+const chegou = instante &gt; ultimaVerificacao &amp;&amp; instante &lt;= Date.now();</code></pre>
+<p>O site mostra o aviso apenas para tarefas abertas. Em navegadores compatíveis, <code>showNotification()</code> mostra o aviso no dispositivo. A página precisa continuar aberta para verificar o relógio. Uma aba suspensa pode mostrar o lembrete ao voltar. Para testar o aviso do sistema no seu computador, abra o site por HTTPS ou em localhost. <a href="https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerRegistration/showNotification">Referência de showNotification</a>.</p>
+<h2>2. Faça seu primeiro arquivo de calendário</h2>
+<p><a href="tarefa.ics" download>Baixar tarefa.ics</a></p>
+<p>O arquivo traz a tarefa “Revisar matemática”, das 14h às 14h30 de 10 de maio de 2027 no horário de Brasília. Você também pode copiar o exemplo abaixo e salvá-lo como <code>tarefa.ics</code>, em UTF-8. O <code>Z</code> indica UTC, três horas à frente de Brasília nessa data.</p>
+<pre><code>BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EduEstudos//Tarefas//PT-BR
+BEGIN:VEVENT
+UID:revisao-exemplo-1@eduestudos.local
+DTSTAMP:20261129T120000Z
+DTSTART:20270510T170000Z
+DTEND:20270510T173000Z
+SUMMARY:Revisar matemática
+END:VEVENT
+END:VCALENDAR</code></pre>
+<h2>3. Monte seu botão de exportar</h2>
+<p>Em <code>js/features/tasks/tasks.js</code>, procure o trecho que monta <code>overviewItem.innerHTML</code>. Dentro de <code>task-item__actions</code>, acrescente um botão com <code>data-action="agenda"</code> e <code>data-id="${escapedTaskId}"</code>. Use o texto “Exportar para agenda”. Seu botão pode aparecer quando a tarefa tiver início ou término.</p>
+<p>Em <code>handleListClick()</code>, o clique já chega com <code>action</code> e <code>taskId</code>. Quando a ação for <code>agenda</code>, encontre a tarefa com <code>state.tasks.find(item =&gt; item.id === taskId)</code>. Use o exemplo do passo 2 como molde e substitua os valores da tabela.</p>
+<table>
+<thead><tr><th>Campo do arquivo</th><th>O que colocar</th></tr></thead>
+<tbody>
+<tr><td>UID</td><td>O identificador da tarefa seguido de <code>@eduestudos.local</code>.</td></tr>
+<tr><td>DTSTAMP</td><td>O instante da exportação.</td></tr>
+<tr><td>DTSTART</td><td><code>startsAt</code>. Quando houver só término, use <code>endsAt</code> como um lembrete pontual.</td></tr>
+<tr><td>DTEND</td><td>Inclua esta linha somente quando houver início e término.</td></tr>
+<tr><td>SUMMARY</td><td>O título da tarefa.</td></tr>
+</tbody></table>
+<p>Use estas funções para montar as linhas de data e texto. Por exemplo, experimente <code>'DTSTART:' + dataICS(tarefa.startsAt || tarefa.endsAt)</code>. Quando os dois horários estiverem vazios, convide a pessoa a escolher um antes de exportar.</p>
+<pre><code>function dataICS(valor) {
+  return new Date(valor).toISOString()
+    .replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+}
+
+function textoICS(valor) {
+  return valor.replace(/\\/g, '\\\\')
+    .replace(/\r\n|\r|\n/g, '\\n')
+    .replace(/[,;]/g, caractere =&gt; '\\' + caractere);
+}</code></pre>
+<p>Monte uma lista de linhas com <code>BEGIN:VCALENDAR</code> até <code>END:VCALENDAR</code>. A linha do título fica <code>'SUMMARY:' + textoICS(tarefa.title)</code>. Para baixar seu exemplo, use o trecho abaixo dentro da ação do botão. Para títulos longos, o padrão iCalendar recomenda dobrar linhas com mais de 75 octetos. <a href="https://www.rfc-editor.org/rfc/rfc5545#section-3.1">Formato iCalendar</a>.</p>
+<pre><code>const conteudo = linhas.join('\r\n') + '\r\n';
+const arquivo = new Blob([conteudo], { type: 'text/calendar;charset=utf-8' });
+const url = URL.createObjectURL(arquivo);
+const link = document.createElement('a');
+link.href = url;
+link.download = 'tarefa.ics';
+document.body.appendChild(link);
+link.click();
+link.remove();
+setTimeout(() =&gt; URL.revokeObjectURL(url), 1000);</code></pre>
+<h2>4. Confira seu plugin</h2>
+<p>Teste uma atividade com os dois horários, outra só com início e outra só com prazo. Confira o resultado nas duas agendas. A importação cria uma cópia naquele calendário. Alterações feitas depois no EduEstudos precisam ser ajustadas também na agenda. O participante escolhe o que deseja exportar e confirma a importação na própria agenda.</p>
+</main>
+</html>
